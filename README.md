@@ -1,24 +1,36 @@
-# XRF Geochemistry Notebook for the Anillo Obsidian Source (Arequipa, Peru)
-Click "Launch Binder" to run this notebook in the browser.
+# Sora Sora Region Obsidian Geochemical Sourcing
 
-[![Binder](http://mybinder.org/badge_logo.svg)](https://2i2c.mybinder.org/v2/gh/arf-berkeley/obsidian-source-anillo.git/HEAD?urlpath=%2Fdoc%2Ftree%2Fnotebooks%2Fobsidian-geochem.ipynb)  
-Wait for 10+ seconds for launch.
+This repository contains an interactive notebook for comparing artifact XRF chemistry with known obsidian source chemistry and locations in the Sora Sora region of Bolivia.
 
-## Notes
-This notebook is intended to provide an analytical notebook for exploring Anillo Obsidian geochemistry and it can be repurposed for use with other geochemical analysis datasets.
-Proceed through the Jupyter Notebook by clicking in the first cell then press Shift-Return to advance through the notebook.
-The map and the plots are interactive.
+## Launch the notebook
 
-The notebook and accompanying data are archived in eScholarship at
+Launch the app in Voilà or open the notebook in JupyterLab through Binder:
 
-[XRF Analysis of samples from the Anillo Obsidian Source near Cotahuasi, Arequipa, Peru](https://escholarship.org/uc/item/6vb1790z)
+- [Launch the Voilà app](https://mybinder.org/v2/gh/arf-berkeley/obsidian-source-sorasora/HEAD?urlpath=voila%2Frender%2Fnotebooks%2Fobsidian-geochem.ipynb)
+- [Open the notebook in JupyterLab](https://mybinder.org/v2/gh/arf-berkeley/obsidian-source-sorasora/HEAD?urlpath=%2Fdoc%2Ftree%2Fnotebooks%2Fobsidian-geochem.ipynb)
 
-https://escholarship.org/uc/item/6vb1790z
+Alternatively, open `notebooks/obsidian-geochem.ipynb` in JupyterLab and run the cells in order.
 
-If you'd like to run this Jupyter Notebook locally:  
+## Data workflow
+
+The notebook loads these bundled defaults from `data/`:
+
+- `sora-sora_region_source_XRF.csv` — known source chemistry.
+- `sora-sora_region_locations.csv` — source names and coordinates. Its `Group` values must match the source chemistry `Group` values.
+- `sora-sora_region_artifact_XRF.csv` — artifact chemistry.
+
+In the **Data Upload** tab, upload a replacement CSV (or provide a URL) for any table. The bundled defaults remain available unless successfully replaced. With the bundled locations, the map opens with all sources selected; loading a different locations table clears the old selection and analysis, and the new map starts with no sources selected. Artifact source labels are matched to source names and converted to the corresponding group key when possible; unmatched labels are reported and left unchanged. The source and artifact tables must include `Rb`, `Sr`, and `Zr`; additional element columns can be used in the plots.
+
+## Run locally
+
+With Miniconda:
+
 ```bash
-git clone https://github.com/arf-berkeley/obsidian-source-anillo.git
-cd obsidian-source-anillo
-conda env create -f .binder/environment.yml
+conda env create -f environment.yml
 conda activate obsidian-geochem
-jupyter notebook notebooks/obsidian-geochem.ipynb
+jupyter lab
+```
+
+Then open `notebooks/obsidian-geochem.ipynb`. With pip, install dependencies using `python -m pip install -r requirements.txt`.
+
+The analysis and visualization code is adapted from the [Andean Obsidian Geochemical Sourcing Notebook](https://github.com/arf-berkeley/obsidian-andes).
