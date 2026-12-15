@@ -21,6 +21,8 @@ The notebook loads these bundled defaults from `data/`:
 
 The source map opens over southern Peru and northern Chile with all bundled locations selected. Click **Continue** to see the analysis, or use the lasso to change the selection first. Open **Replace data files (optional)** to upload a replacement for any of the three tables. Loading a different locations table clears the selection and fits the map to the uploaded locations; select sources on the new map before continuing.
 
+Open **Show Tables** to inspect all rows of the current source chemistry, source locations, and artifact chemistry tables. Each table has its own scrollable window.
+
 Artifact source labels are matched to source names and converted to the corresponding group key when possible; unmatched labels are reported in **Data validation details** and left unchanged. The source and artifact tables must include `Rb`, `Sr`, and `Zr`; additional element columns can be used in the plots.
 
 ## Run locally
