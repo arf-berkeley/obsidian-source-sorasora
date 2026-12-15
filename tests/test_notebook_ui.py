@@ -46,6 +46,7 @@ class NotebookUploadTests(unittest.TestCase):
         layer = fig.layout.map.layers[0]
         self.assertEqual(layer.sourcetype, "raster")
         self.assertEqual(list(layer.source), ["https://a.tile.opentopomap.org/{z}/{x}/{y}.png"])
+        self.assertEqual(layer.opacity, 0.5)
         self.assertIn("OpenTopoMap", layer.sourceattribution)
         without_chemistry = fig.data[1]
         crosses = fig.data[2]
