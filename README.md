@@ -1,16 +1,22 @@
 # Sora Sora Region Obsidian Geochemical Sourcing
 
+[![Launch Voilà](https://img.shields.io/badge/launch-Voila-blue.svg)](https://mybinder.org/v2/gh/arf-berkeley/obsidian-source-sorasora/HEAD?urlpath=voila%2Frender%2Fnotebooks%2Fobsidian-geochem.ipynb)
+[![Launch Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/arf-berkeley/obsidian-source-sorasora/HEAD?urlpath=%2Fdoc%2Ftree%2Fnotebooks%2Fobsidian-geochem.ipynb)
+
 The [Sora Sora repository](https://github.com/arf-berkeley/obsidian-source-sorasora) contains an interactive notebook for comparing artifact XRF chemistry with known obsidian source chemistry and locations in the Sora Sora region of Bolivia.
+
+**No coding experience or installation is required.** Launch the app in your browser to explore the pre-loaded data, or upload your own replacement files.
+
 This notebook is released with the publication of "Geochemical Characterization of the Sora Sora Obsidian Source and Evidence of its Pre-Hispanic Circulation in the South-Central Andes" by José M. Capriles, Nicholas Tripcevich, Ruben Mamani-Roque, Karina Aranda, Javier Méncias Bedoya, Mirtha Gómez-Saavedra, Martin Giesso, Richard L. Burger, Michael D. Glascock, and Calogero M. Santoro
 
-## Launch the notebook
+## Quick start
 
-Launch the app in Voilà or open the notebook in JupyterLab through Binder:
+Choose how to launch the notebook in your browser:
 
-- [Launch the Voilà app](https://mybinder.org/v2/gh/arf-berkeley/obsidian-source-sorasora/HEAD?urlpath=voila%2Frender%2Fnotebooks%2Fobsidian-geochem.ipynb)
-- [Open the notebook in JupyterLab](https://mybinder.org/v2/gh/arf-berkeley/obsidian-source-sorasora/HEAD?urlpath=%2Fdoc%2Ftree%2Fnotebooks%2Fobsidian-geochem.ipynb)
+- [Launch the Voilà app](https://mybinder.org/v2/gh/arf-berkeley/obsidian-source-sorasora/HEAD?urlpath=voila%2Frender%2Fnotebooks%2Fobsidian-geochem.ipynb) — Use the app-like interface without working with code.
+- [Open the notebook in JupyterLab](https://mybinder.org/v2/gh/arf-berkeley/obsidian-source-sorasora/HEAD?urlpath=%2Fdoc%2Ftree%2Fnotebooks%2Fobsidian-geochem.ipynb) — View or modify the notebook and run its cells.
 
-Alternatively, open `notebooks/obsidian-geochem.ipynb` in JupyterLab and run the cells in order.
+Binder may take a few minutes to start. Alternatively, open `notebooks/obsidian-geochem.ipynb` in a local JupyterLab installation and run the cells in order.
 
 ## Data workflow
 
