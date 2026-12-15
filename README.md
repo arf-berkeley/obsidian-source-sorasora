@@ -1,7 +1,7 @@
 # Sora Sora Region Obsidian Geochemical Sourcing
 
-The Sora Sora repository (https://github.com/arf-berkeley/obsidian-source-sorasora) contains an interactive notebook for comparing artifact XRF chemistry with known obsidian source chemistry and locations in the Sora Sora region of Bolivia.
-This notebook is released with the publication of "Geochemical Characterization of the Sora Sora Obsidian Source and Evidence of its Pre-Hispanic Circulation in the South-Central Andes" by José M. Capriles, Nicholas Tripcevich, Ruben Mamani-Roque, Karina Aranda4, Javier Méncias Bedoya, Mirtha Gómez-Saavedra, Martin Giesso, Richard L. Burger, Michael D. Glascock, and Calogero M. Santoro
+The [Sora Sora repository](https://github.com/arf-berkeley/obsidian-source-sorasora) contains an interactive notebook for comparing artifact XRF chemistry with known obsidian source chemistry and locations in the Sora Sora region of Bolivia.
+This notebook is released with the publication of "Geochemical Characterization of the Sora Sora Obsidian Source and Evidence of its Pre-Hispanic Circulation in the South-Central Andes" by José M. Capriles, Nicholas Tripcevich, Ruben Mamani-Roque, Karina Aranda, Javier Méncias Bedoya, Mirtha Gómez-Saavedra, Martin Giesso, Richard L. Burger, Michael D. Glascock, and Calogero M. Santoro
 
 ## Launch the notebook
 
