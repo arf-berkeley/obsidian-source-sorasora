@@ -1,9 +1,9 @@
-# Sora Sora Region Obsidian Geochemical Sourcing
+# Sora Sora Obsidian Source Geochemistry
 
 [![Launch Voilà](https://img.shields.io/badge/launch-Voila-blue.svg)](https://mybinder.org/v2/gh/arf-berkeley/obsidian-source-sorasora/HEAD?urlpath=voila%2Frender%2Fnotebooks%2Fobsidian-geochem.ipynb)
 [![Launch Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/arf-berkeley/obsidian-source-sorasora/HEAD?urlpath=%2Fdoc%2Ftree%2Fnotebooks%2Fobsidian-geochem.ipynb)
 
-The [Sora Sora repository](https://github.com/arf-berkeley/obsidian-source-sorasora) contains an interactive notebook for comparing artifact XRF chemistry with known obsidian source chemistry and locations in the Sora Sora region of Bolivia.
+The [Sora Sora repository](https://github.com/arf-berkeley/obsidian-source-sorasora) contains an interactive notebook for comparing artifact XRF chemistry with known obsidian source chemistry and locations in the region of the Sora Sora obsidian source.
 
 **No coding experience or installation is required.** Launch the app in your browser to explore the pre-loaded data, or upload your own replacement files.
 
