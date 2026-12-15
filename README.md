@@ -32,6 +32,8 @@ The map uses OpenTopoMap tiles, requiring an internet connection and a browser w
 
 Open **Show Tables** to inspect all rows of the current source chemistry, source locations, and artifact chemistry tables. Each table has its own scrollable window.
 
+Source ellipses use the source chemistry `Name` field as their label, falling back to the source location name when needed.
+
 Artifact source labels are matched to source names and converted to the corresponding group key when possible; unmatched labels are reported in **Data validation details** and left unchanged. The source and artifact tables must include `Rb`, `Sr`, and `Zr`; additional element columns can be used in the plots.
 
 ## Run locally

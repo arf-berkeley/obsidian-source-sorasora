@@ -4,6 +4,7 @@ import io
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
+from unittest.mock import patch
 
 import ipywidgets as widgets
 import nbformat
@@ -176,9 +177,34 @@ class NotebookUploadTests(unittest.TestCase):
         self.assertIn("Group", ns["state"].srcs_subset.columns)
 
         ns["state"].selected_groups = ["SS-BOL"]
+        ns["state"].srcs["Name"] = "Chemistry source name"
+        first_source = ns["state"].srcs.index[ns["state"].srcs["Group"] == "SS-BOL"][0]
+        ns["state"].srcs.loc[first_source, "Name"] = ""
+        ns["state"].study["Name"] = "Artifact name"
         with contextlib.redirect_stdout(io.StringIO()):
             real_render_analysis(ns["tab3_out"])
         self.assertFalse(ns["state"].srcs_subset.empty)
+        self.assertEqual(set(ns["state"].srcs_subset["Name"]), {"Chemistry source name"})
+
+        biplot = ns["build_biplot"]("Sr", "Rb", show_source_points=False)
+        self.assertIn("Chemistry source name Source Ellipse", [trace.name for trace in biplot.data])
+        self.assertIn(["Chemistry source name"], [list(trace.text) for trace in biplot.data if trace.mode == "text"])
+
+        ternary = ns["build_ternary_plot"]("Rb", "Sr", "Zr", show_source_points=False)
+        self.assertIn("Chemistry source name Source", [trace.name for trace in ternary.data])
+        self.assertIn(["Chemistry source name"], [list(trace.text) for trace in ternary.data if trace.mode == "text"])
+
+        with patch.object(ns["plt"], "close"):
+            ns["_build_biplot_pdf"]("Sr", "Rb", show_source_points=False)
+            self.assertIn("Chemistry source name", [text.get_text() for text in ns["plt"].gcf().axes[0].texts])
+            ns["_build_ternary_pdf"]("Rb", "Sr", "Zr", show_source_points=False)
+            self.assertIn("Chemistry source name", [text.get_text() for text in ns["plt"].gcf().axes[0].texts])
+        ns["plt"].close("all")
+
+        ns["state"].srcs = ns["state"].srcs.drop(columns=["Name"])
+        with contextlib.redirect_stdout(io.StringIO()):
+            ns["apply_selection"]()
+        self.assertEqual(set(ns["state"].srcs_subset["Name"]), {"Sora Sora"})
 
 
 if __name__ == "__main__":
