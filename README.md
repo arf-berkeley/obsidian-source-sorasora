@@ -1,6 +1,6 @@
 # Sora Sora Region Obsidian Geochemical Sourcing
 
-This repository contains an interactive notebook for comparing artifact XRF chemistry with known obsidian source chemistry and locations in the Sora Sora region of Bolivia.
+The Sora Sora repository (https://github.com/arf-berkeley/obsidian-source-sorasora) contains an interactive notebook for comparing artifact XRF chemistry with known obsidian source chemistry and locations in the Sora Sora region of Bolivia.
 
 ## Launch the notebook
 
@@ -19,7 +19,11 @@ The notebook loads these bundled defaults from `data/`:
 - `sora-sora_region_locations.csv` — source names and coordinates. Its `Group` values must match the source chemistry `Group` values.
 - `sora-sora_region_artifact_XRF.csv` — artifact chemistry.
 
-In the **Data Upload** tab, upload a replacement CSV (or provide a URL) for any table. The bundled defaults remain available unless successfully replaced. With the bundled locations, the map opens with all sources selected; loading a different locations table clears the old selection and analysis, and the new map starts with no sources selected. Artifact source labels are matched to source names and converted to the corresponding group key when possible; unmatched labels are reported and left unchanged. The source and artifact tables must include `Rb`, `Sr`, and `Zr`; additional element columns can be used in the plots.
+The source map opens over southern Peru and northern Chile with all bundled locations selected. Click **Continue** to see the analysis, or use the lasso to change the selection first. Open **Replace data files (optional)** to upload a replacement for any of the three tables. Loading a different locations table clears the selection and fits the map to the uploaded locations; select sources on the new map before continuing.
+
+Open **Show Tables** to inspect all rows of the current source chemistry, source locations, and artifact chemistry tables. Each table has its own scrollable window.
+
+Artifact source labels are matched to source names and converted to the corresponding group key when possible; unmatched labels are reported in **Data validation details** and left unchanged. The source and artifact tables must include `Rb`, `Sr`, and `Zr`; additional element columns can be used in the plots.
 
 ## Run locally
 
@@ -33,4 +37,4 @@ jupyter lab
 
 Then open `notebooks/obsidian-geochem.ipynb`. With pip, install dependencies using `python -m pip install -r requirements.txt`.
 
-The analysis and visualization code is adapted from the [Andean Obsidian Geochemical Sourcing Notebook](https://github.com/arf-berkeley/obsidian-andes).
+The analysis and visualization code in the Sora Sora repository (https://github.com/arf-berkeley/obsidian-source-sorasora) is adapted from the [Andean Obsidian Geochemical Sourcing Notebook](https://github.com/arf-berkeley/obsidian-andes).
