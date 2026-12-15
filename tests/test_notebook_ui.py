@@ -66,6 +66,21 @@ class NotebookUploadTests(unittest.TestCase):
             valid_locations,
         )
 
+        def select_on_map(fig, selections):
+            fig._js2py_pointsCallback = {
+                "event_type": "plotly_selected",
+                "points": {
+                    "trace_indexes": [trace for trace, _ in selections],
+                    "point_indexes": [point for _, point in selections],
+                    "xs": [None] * len(selections),
+                    "ys": [None] * len(selections),
+                },
+                "selector": {
+                    "type": "lasso",
+                    "selector_state": {"map": [[-70, -18], [-69, -18], [-69, -19]]},
+                },
+            }
+
         options = next(obj for obj in seen if isinstance(obj, widgets.Accordion))
         self.assertIsNone(options.selected_index)
         self.assertEqual(options.get_title(1), "Show Tables")
@@ -89,9 +104,7 @@ class NotebookUploadTests(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 button.click()
 
-        fig.data[0].selectedpoints = [0]
-        fig.data[1].selectedpoints = [0]
-        fig.data[2].selectedpoints = [0]
+        select_on_map(fig, [(0, 0), (1, 0), (2, 0)])
         selected = ns["_selected_map_groups"]()
         self.assertIn(str(fig.data[1].customdata[0]), selected)
         source = (ROOT / "data/sora-sora_region_source_XRF.csv").read_bytes()
@@ -116,7 +129,7 @@ class NotebookUploadTests(unittest.TestCase):
         self.assertEqual(sum(len(trace.selectedpoints or ()) for trace in fig.data), 0)
         self.assertEqual(ns["state"].selected_groups, [])
 
-        fig.data[0].selectedpoints = [0]
+        select_on_map(fig, [(0, 0)])
         rendered = []
         messages = []
         real_render_analysis = ns["render_analysis"]
@@ -133,12 +146,12 @@ class NotebookUploadTests(unittest.TestCase):
         self.assertEqual(rendered, [["SS-BOL"]])
         self.assertEqual(ns["tabs"].selected_index, 1)
 
-        fig.data[0].selectedpoints = []
+        select_on_map(fig, [])
         with contextlib.redirect_stdout(io.StringIO()):
             buttons[-1].click()
         self.assertEqual(rendered, [["SS-BOL"]])
 
-        fig.data[0].selectedpoints = [0]
+        select_on_map(fig, [(0, 0)])
         with contextlib.redirect_stdout(io.StringIO()):
             buttons[-1].click()
         self.assertEqual(rendered, [["SS-BOL"], ["SS-BOL"]])
