@@ -39,9 +39,23 @@ class NotebookUploadTests(unittest.TestCase):
         ns = shell.user_ns
         fig = ns["state"].map_fig
         self.assertEqual(ns["tabs"].get_title(0), "1. Source data and map")
-        self.assertTrue(all(trace.type == "scattergeo" for trace in fig.data))
-        self.assertEqual(list(fig.layout.geo.lonaxis.range), [-78, -65])
-        self.assertEqual(list(fig.layout.geo.lataxis.range), [-26, -12])
+        self.assertTrue(all(trace.type == "scattermap" for trace in fig.data))
+        self.assertEqual(fig.layout.map.center.lat, -19)
+        self.assertEqual(fig.layout.map.center.lon, -71.5)
+        self.assertEqual(fig.layout.map.zoom, 4.2)
+        layer = fig.layout.map.layers[0]
+        self.assertEqual(layer.sourcetype, "raster")
+        self.assertEqual(list(layer.source), ["https://a.tile.opentopomap.org/{z}/{x}/{y}.png"])
+        self.assertIn("OpenTopoMap", layer.sourceattribution)
+        without_chemistry = fig.data[1]
+        crosses = fig.data[2]
+        self.assertIn("× Sources without chemistry data", without_chemistry.name)
+        self.assertEqual(without_chemistry.marker.opacity, 0)
+        self.assertEqual(list(crosses.text), ["×"] * len(without_chemistry.lat))
+        self.assertEqual(list(crosses.lat), list(without_chemistry.lat))
+        self.assertEqual(list(crosses.lon), list(without_chemistry.lon))
+        self.assertEqual(crosses.legendgroup, without_chemistry.legendgroup)
+        self.assertFalse(crosses.showlegend)
         locations = ns["_raw"].srcs_locs
         valid_locations = sum(
             ns["pd"].to_numeric(locations[column], errors="coerce").notna()
@@ -51,6 +65,21 @@ class NotebookUploadTests(unittest.TestCase):
             sum(len(trace.selectedpoints or ()) for trace in fig.data),
             valid_locations,
         )
+
+        def select_on_map(fig, selections):
+            fig._js2py_pointsCallback = {
+                "event_type": "plotly_selected",
+                "points": {
+                    "trace_indexes": [trace for trace, _ in selections],
+                    "point_indexes": [point for _, point in selections],
+                    "xs": [None] * len(selections),
+                    "ys": [None] * len(selections),
+                },
+                "selector": {
+                    "type": "lasso",
+                    "selector_state": {"map": [[-70, -18], [-69, -18], [-69, -19]]},
+                },
+            }
 
         options = next(obj for obj in seen if isinstance(obj, widgets.Accordion))
         self.assertIsNone(options.selected_index)
@@ -75,9 +104,9 @@ class NotebookUploadTests(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 button.click()
 
-        fig.data[0].selectedpoints = [0]
-        fig.data[1].selectedpoints = []
+        select_on_map(fig, [(0, 0), (1, 0), (2, 0)])
         selected = ns["_selected_map_groups"]()
+        self.assertIn(str(fig.data[1].customdata[0]), selected)
         source = (ROOT / "data/sora-sora_region_source_XRF.csv").read_bytes()
         upload_table(0, source.replace(b"ARF-1053", b"TEST-1053"), "source.csv")
         self.assertEqual(ns["_selected_map_groups"](), selected)
@@ -92,15 +121,19 @@ class NotebookUploadTests(unittest.TestCase):
         locations = b"Source,Group,Latitude,Longitude\nSora Sora,SS-BOL,-18.1942,-68.2459\n"
         upload_table(1, locations, "locations.csv")
         fig = ns["state"].map_fig
-        self.assertEqual(fig.layout.geo.fitbounds, "locations")
+        self.assertEqual(fig.layout.map.center.lat, -18.1942)
+        self.assertEqual(fig.layout.map.center.lon, -68.2459)
         self.assertEqual(list(fig.data[0].text), ["Sora Sora"])
         self.assertIn("Sora Sora", table_views[1].value)
         self.assertNotIn("Cerro Kaskio", table_views[1].value)
         self.assertEqual(sum(len(trace.selectedpoints or ()) for trace in fig.data), 0)
         self.assertEqual(ns["state"].selected_groups, [])
 
-        fig.data[0].selectedpoints = [0]
+        select_on_map(fig, [(0, 0)])
         rendered = []
+        messages = []
+        real_render_analysis = ns["render_analysis"]
+        ns["_show_status_popup"] = lambda output, title, message, kind="info": messages.append((title, message))
         ns["render_analysis"] = lambda output: rendered.append(list(ns["state"].selected_groups))
         buttons = [
             child
@@ -112,6 +145,39 @@ class NotebookUploadTests(unittest.TestCase):
             buttons[-1].click()
         self.assertEqual(rendered, [["SS-BOL"]])
         self.assertEqual(ns["tabs"].selected_index, 1)
+
+        select_on_map(fig, [])
+        with contextlib.redirect_stdout(io.StringIO()):
+            buttons[-1].click()
+        self.assertEqual(rendered, [["SS-BOL"]])
+
+        select_on_map(fig, [(0, 0)])
+        with contextlib.redirect_stdout(io.StringIO()):
+            buttons[-1].click()
+        self.assertEqual(rendered, [["SS-BOL"], ["SS-BOL"]])
+
+        def fail_render(output):
+            raise RuntimeError("Plot rendering failed")
+
+        ns["render_analysis"] = fail_render
+        ns["tabs"].selected_index = 0
+        with contextlib.redirect_stdout(io.StringIO()):
+            buttons[-1].click()
+        self.assertEqual(messages[-1], ("Selection error", "Plot rendering failed"))
+        self.assertEqual(ns["tabs"].selected_index, 0)
+
+        ns["state"].selected_groups = ["SOPO"]
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            real_render_analysis(ns["tab3_out"])
+        self.assertIn("No source chemistry", output.getvalue())
+        self.assertTrue(ns["state"].srcs_subset.empty)
+        self.assertIn("Group", ns["state"].srcs_subset.columns)
+
+        ns["state"].selected_groups = ["SS-BOL"]
+        with contextlib.redirect_stdout(io.StringIO()):
+            real_render_analysis(ns["tab3_out"])
+        self.assertFalse(ns["state"].srcs_subset.empty)
 
 
 if __name__ == "__main__":

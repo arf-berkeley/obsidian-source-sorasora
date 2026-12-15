@@ -1,8 +1,27 @@
 cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
 title: "Obsidian Source Biplots and Ternary Diagrams with Confidence Ellipses"
 authors:
+  - family-names: Capriles
+    given-names: José M.
   - family-names: Tripcevich
-    given-names: Nico
+    given-names: Nicholas
+  - family-names: Mamani-Roque
+    given-names: Ruben
+  - family-names: Aranda
+    given-names: Karina
+  - family-names: Méncias Bedoya
+    given-names: Javier
+  - family-names: Gómez-Saavedra
+    given-names: Mirtha
+  - family-names: Giesso
+    given-names: Martin
+  - family-names: Burger
+    given-names: Richard L.
+  - family-names: Glascock
+    given-names: Michael D.
+  - family-names: Santoro
+    given-names: Calogero M.  
 version: 1.0.0
 date-released: 2026-01-16
 repository-code: https://github.com/arf-berkeley/obsidian-source-sorasora

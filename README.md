@@ -1,6 +1,7 @@
 # Sora Sora Region Obsidian Geochemical Sourcing
 
 The Sora Sora repository (https://github.com/arf-berkeley/obsidian-source-sorasora) contains an interactive notebook for comparing artifact XRF chemistry with known obsidian source chemistry and locations in the Sora Sora region of Bolivia.
+This notebook is released with the publication of "Geochemical Characterization of the Sora Sora Obsidian Source and Evidence of its Pre-Hispanic Circulation in the South-Central Andes" by José M. Capriles, Nicholas Tripcevich, Ruben Mamani-Roque, Karina Aranda4, Javier Méncias Bedoya, Mirtha Gómez-Saavedra, Martin Giesso, Richard L. Burger, Michael D. Glascock, and Calogero M. Santoro
 
 ## Launch the notebook
 
@@ -20,6 +21,8 @@ The notebook loads these bundled defaults from `data/`:
 - `sora-sora_region_artifact_XRF.csv` — artifact chemistry.
 
 The source map opens over southern Peru and northern Chile with all bundled locations selected. Click **Continue** to see the analysis, or use the lasso to change the selection first. Open **Replace data files (optional)** to upload a replacement for any of the three tables. Loading a different locations table clears the selection and fits the map to the uploaded locations; select sources on the new map before continuing.
+
+The map uses OpenTopoMap tiles, requiring an internet connection and a browser with WebGL2 enabled. Locations without source chemistry are marked with an X; a red halo indicates selection. Selecting only those locations displays the artifact data without source ellipses.
 
 Open **Show Tables** to inspect all rows of the current source chemistry, source locations, and artifact chemistry tables. Each table has its own scrollable window.
 
