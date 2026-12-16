@@ -49,6 +49,9 @@ class NotebookUploadTests(unittest.TestCase):
         self.assertEqual(list(layer.source), ["https://a.tile.opentopomap.org/{z}/{x}/{y}.png"])
         self.assertEqual(layer.opacity, 0.5)
         self.assertIn("OpenTopoMap", layer.sourceattribution)
+        with_chemistry = fig.data[0]
+        self.assertIn("Sources with chemistry data", with_chemistry.name)
+        self.assertEqual(with_chemistry.marker.color, "red")
         without_chemistry = fig.data[1]
         crosses = fig.data[2]
         self.assertIn("× Sources without chemistry data", without_chemistry.name)
