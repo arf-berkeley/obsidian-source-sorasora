@@ -30,7 +30,7 @@ The source map opens over southern Peru and northern Chile with all bundled loca
 
 The map uses OpenTopoMap tiles, requiring an internet connection and a browser with WebGL2 enabled. Locations without source chemistry are marked with an X; a red halo indicates selection. Selecting only those locations displays the artifact data without source ellipses.
 
-Open **Show Tables** to inspect all rows of the current source chemistry, source locations, and artifact chemistry tables. Each table has its own scrollable window.
+Open **Show Tables** to inspect all rows of the current source chemistry, source locations, and artifact chemistry tables. Each table has its own scrollable window; click a column header to sort that table, and click it again to reverse the sort order.
 
 Source ellipses use the source chemistry `Name` field as their label, falling back to the source location name when needed.
 
