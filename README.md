@@ -7,7 +7,7 @@ The [Sora Sora repository](https://github.com/arf-berkeley/obsidian-source-soras
 
 **No coding experience or installation is required.** Launch the app in your browser to explore the pre-loaded data, or upload your own replacement files.
 
-This notebook is released with the publication of "Geochemical Characterization of the Sora Sora Obsidian Source and Evidence of its Pre-Hispanic Circulation in the South-Central Andes" by José M. Capriles, Nicholas Tripcevich, Ruben Mamani-Roque, Karina Aranda, Javier Méncias Bedoya, Mirtha Gómez-Saavedra, Martin Giesso, Richard L. Burger, Michael D. Glascock, and Calogero M. Santoro
+This notebook is released with the publication of *"Geochemical Characterization of the Sora Sora Obsidian Source and Evidence of its Pre-Hispanic Circulation in the South-Central Andes"* by José M. Capriles, Nicholas Tripcevich, Ruben Mamani-Roque, Karina Aranda, Javier Méncias Bedoya, Mirtha Gómez-Saavedra, Martin Giesso, Richard L. Burger, Michael D. Glascock, and Calogero M. Santoro
 
 ## Quick start
 
@@ -28,11 +28,9 @@ The notebook loads these bundled defaults from `data/`:
 
 The source map opens over southern Peru and northern Chile with all bundled locations selected. Click **Continue** to see the analysis, or use the lasso to change the selection first. Open **Replace data files (optional)** to upload a replacement for any of the three tables. Loading a different locations table clears the selection and fits the map to the uploaded locations; select sources on the new map before continuing.
 
-The map uses OpenTopoMap tiles, requiring an internet connection and a browser with WebGL2 enabled. Locations without source chemistry are marked with an X; a red halo indicates selection. Selecting only those locations displays the artifact data without source ellipses.
+Open **Show Tables** to inspect all rows of the current source chemistry, source locations, and artifact chemistry tables. Each table is sortable and has its own scrollable window.
 
-Open **Show Tables** to inspect all rows of the current source chemistry, source locations, and artifact chemistry tables. Each table has its own scrollable window; click a column header to sort that table, and click it again to reverse the sort order.
-
-Source ellipses use the source chemistry `Name` field as their label, falling back to the source location name when needed.
+Source ellipses use 90% Confidence Interval. 
 
 Artifact source labels are matched to source names and converted to the corresponding group key when possible; unmatched labels are reported in **Data validation details** and left unchanged. The source and artifact tables must include `Rb`, `Sr`, and `Zr`; additional element columns can be used in the plots.
 
