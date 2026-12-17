@@ -2,6 +2,7 @@ import contextlib
 import datetime
 import io
 import json
+import os
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -15,6 +16,46 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class NotebookUploadTests(unittest.TestCase):
+    def test_voila_uses_interactive_map_widget(self):
+        notebook = nbformat.read(ROOT / "notebooks/obsidian-geochem.ipynb", as_version=4)
+        shell = InteractiveShell.instance()
+        namespace = {}
+        seen = []
+        with patch.dict(os.environ, {"SERVER_SOFTWARE": "voila"}), contextlib.redirect_stdout(io.StringIO()):
+            for cell in notebook.cells:
+                if cell.cell_type == "code":
+                    code = shell.input_transformer_manager.transform_cell(cell.source)
+                    exec(compile(code, "<notebook>", "exec"), namespace)
+                    namespace["display"] = lambda *objects, **kwargs: seen.extend(objects)
+
+        self.assertIs(namespace["FigureWidget"], namespace["go"].FigureWidget)
+        fig = namespace["state"].map_fig
+        fig._js2py_pointsCallback = {
+            "event_type": "plotly_selected",
+            "points": {
+                "trace_indexes": [0],
+                "point_indexes": [0],
+                "xs": [None],
+                "ys": [None],
+            },
+            "selector": {
+                "type": "lasso",
+                "selector_state": {"map": [[-70, -18], [-69, -18], [-69, -19]]},
+            },
+        }
+        rendered = []
+        namespace["render_analysis"] = lambda output: rendered.append(list(namespace["state"].selected_groups))
+        button = next(
+            child
+            for obj in seen if isinstance(obj, widgets.VBox)
+            for child in obj.children
+            if isinstance(child, widgets.Button) and child.description == "Continue"
+        )
+        with contextlib.redirect_stdout(io.StringIO()):
+            button.click()
+        self.assertEqual(rendered, [[str(fig.data[0].customdata[0])]])
+        self.assertEqual(namespace["tabs"].selected_index, 1)
+
     def test_map_defaults_uploads_and_continue(self):
         notebook = nbformat.read(ROOT / "notebooks/obsidian-geochem.ipynb", as_version=4)
         shell = InteractiveShell.instance()

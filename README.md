@@ -46,4 +46,10 @@ jupyter lab
 
 Then open `notebooks/obsidian-geochem.ipynb`. With pip, install dependencies using `python -m pip install -r requirements.txt`.
 
+## Archival use
+
+Archive the full repository, including the notebook, data, and environment files, and cite the specific release or commit used. Update `CITATION.cff` with the release DOI if depositing it in Zenodo.
+
+The dependency files specify minimum versions rather than an exact environment. Record the resolved package versions and Python version alongside published results; rebuilding later may produce different versions. The Binder links above follow `HEAD`, so they are not fixed archival links. The map background also depends on an external tile service.
+
 The analysis and visualization code in the Sora Sora repository (https://github.com/arf-berkeley/obsidian-source-sorasora) is adapted from the [Andean Obsidian Geochemical Sourcing Notebook](https://github.com/arf-berkeley/obsidian-andes).
