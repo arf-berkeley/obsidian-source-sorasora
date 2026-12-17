@@ -2,10 +2,10 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below."
 title: "Obsidian Source Biplots and Ternary Diagrams with Confidence Ellipses"
 authors:
-  - family-names: Capriles
-    given-names: José M.
   - family-names: Tripcevich
     given-names: Nicholas
+  - family-names: Capriles
+    given-names: José M.
   - family-names: Mamani-Roque
     given-names: Ruben
   - family-names: Aranda
