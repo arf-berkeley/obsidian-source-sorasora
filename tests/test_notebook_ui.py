@@ -10,12 +10,64 @@ from unittest.mock import patch
 import ipywidgets as widgets
 import nbformat
 from IPython.core.interactiveshell import InteractiveShell
+from jupyter_server.services.contents.filemanager import AsyncFileContentsManager
+from nbconvert.filters.markdown_mistune import MarkdownWithMath
+from voila.exporter import VoilaMarkdownRenderer
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class NotebookUploadTests(unittest.TestCase):
+    def test_artifact_groups_in_plots_and_pdf_legends(self):
+        notebook = nbformat.read(ROOT / "notebooks/obsidian-geochem.ipynb", as_version=4)
+        shell = InteractiveShell.instance()
+        ns = {}
+        with patch.dict(os.environ, {"BINDER_LAUNCH_HOST": "test"}), contextlib.redirect_stdout(io.StringIO()):
+            for cell in notebook.cells:
+                if cell.cell_type == "code":
+                    code = shell.input_transformer_manager.transform_cell(cell.source)
+                    exec(compile(code, "<notebook>", "exec"), ns)
+                    ns["display"] = lambda *objects, **kwargs: None
+
+        ns["state"].study = ns["pd"].DataFrame([
+            {"Group": "SS-BOL", "Name": "First artifact", "Rb": 10, "Sr": 20, "Zr": 30},
+            {"Group": "SS-BOL", "Name": "Second artifact", "Rb": 20, "Sr": 30, "Zr": 40},
+            {"Group": "OTHER", "Name": "Third artifact", "Rb": 30, "Sr": 40, "Zr": 50},
+        ])
+        ns["build_color_map"]()
+        for figure in (ns["build_biplot"]("Sr", "Rb"), ns["build_ternary_plot"]("Rb", "Sr", "Zr")):
+            artifacts = {trace.name: trace for trace in figure.data if trace.name.startswith("Study: ")}
+            self.assertEqual(set(artifacts), {"Study: SS-BOL", "Study: OTHER"})
+            for group in ("SS-BOL", "OTHER"):
+                trace = artifacts[f"Study: {group}"]
+                self.assertEqual(trace.marker.color, ns["state"].name_to_color[group])
+                self.assertIn(f"Group: {group}<br>", trace.hovertemplate)
+            self.assertEqual(list(artifacts["Study: SS-BOL"].text), ["First artifact", "Second artifact"])
+
+        with patch.object(ns["plt"], "close"):
+            for builder in (
+                lambda: ns["_build_biplot_pdf"]("Sr", "Rb"),
+                lambda: ns["_build_ternary_pdf"]("Rb", "Sr", "Zr"),
+            ):
+                builder()
+                labels = [text.get_text() for text in ns["plt"].gcf().axes[0].get_legend().get_texts()]
+                self.assertIn("Study: SS-BOL", labels)
+                self.assertIn("Study: OTHER", labels)
+        ns["plt"].close("all")
+
+    def test_intro_renders_with_async_contents_manager(self):
+        notebook = nbformat.read(ROOT / "notebooks/obsidian-geochem.ipynb", as_version=4)
+        intro = notebook.cells[0]
+        renderer = VoilaMarkdownRenderer(
+            contents_manager=AsyncFileContentsManager(root_dir=str(ROOT)),
+            escape=False,
+            attachments=intro.get("attachments", {}),
+        )
+        html = MarkdownWithMath(renderer=renderer).render(intro.source)
+        self.assertIn("Launch Voilà</a>", html)
+        self.assertIn("Launch Binder</a>", html)
+
     def test_voila_uses_interactive_map_widget(self):
         notebook = nbformat.read(ROOT / "notebooks/obsidian-geochem.ipynb", as_version=4)
         shell = InteractiveShell.instance()

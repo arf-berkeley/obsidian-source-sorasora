@@ -34,6 +34,8 @@ Source ellipses use 90% Confidence Interval.
 
 Artifact source labels are matched to source names and converted to the corresponding group key when possible; unmatched labels are reported in **Data validation details** and left unchanged. The source and artifact tables must include `Rb`, `Sr`, and `Zr`; additional element columns can be used in the plots.
 
+Artifacts are colored by their normalized `Group`, using the corresponding source color when available. Plot legends and hover labels show the group; individual artifact names remain available on hover.
+
 ## Run locally
 
 With Miniconda:
